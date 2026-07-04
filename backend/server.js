@@ -9,7 +9,10 @@ const contactRoutes = require('./routes/contactRoutes');
 const app = express();
 
 // Middleware
-app.use(cors());              // allow requests from the React frontend
+app.use(cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true
+}))            // allow requests from the React frontend
 app.use(express.json());      // parse incoming JSON request bodies
 
 // Routes
